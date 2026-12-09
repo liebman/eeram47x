@@ -1,0 +1,51 @@
+[package]
+name = "eeram47x"
+version = "0.1.0"
+authors = ["Christopher B. Liebman <liebman@zod.com>"]
+edition = "2021"
+rust-version = "1.75"
+license = "MIT OR Apache-2.0"
+description = "A platform-agnostic driver for the 47L04/47C04/47L16/47C16 I2C serial EERAM"
+repository = "https://github.com/liebman/eeram47x-rs"
+documentation = "https://docs.rs/eeram47x"
+keywords = ["embedded", "eeram", "i2c", "no-std", "memory"]
+categories = ["embedded", "no-std", "hardware-support"]
+readme = "README.md"
+
+[dependencies]
+cfg-if = "1.0"
+embedded-hal = "1.0.0"
+embedded-hal-async = { version = "1.0.0", optional = true }
+maybe-async-cfg = "0.2.5"
+log = { version = "0.4.27", optional = true }
+defmt = { version = "1.0.1", optional = true }
+
+[dev-dependencies]
+embedded-hal-mock = { version = "0.11.1", features = ["eh1", "embedded-hal-async"] }
+tokio = { version = "1.44", features = ["rt", "macros"] }
+
+[features]
+default = []
+async = ["dep:embedded-hal-async"]  # This feature only enables async I2C support
+log = ["dep:log"]
+defmt = ["dep:defmt"]
+
+[lib]
+name = "eeram47x"
+test = true  # Enable testing with std
+
+[package.metadata.docs.rs]
+all-features = true
+
+# Coverage configuration
+[package.metadata.coverage.run]
+include-ffi = false
+skip-clean = false
+
+[package.metadata.coverage.report]
+# Exclude generated files and test modules from coverage
+exclude = [
+    "*/target/*",
+    "*/tests/*",
+    "*/benches/*",
+]
