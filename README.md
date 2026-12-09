@@ -57,7 +57,7 @@ Enable the async feature in your `Cargo.toml`:
 
 ```toml
 [dependencies]
-eeram47x = { version = "0.1.0", features = ["async"] }
+eeram47x = "0.1.0"
 ```
 
 and use it with `async`/`await`:
